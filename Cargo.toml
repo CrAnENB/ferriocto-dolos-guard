@@ -1,12 +1,13 @@
 [package]
 name = "ferriocto-dolos-guard"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
-description = "Local image-channel prompt-injection guard against Dolos-style obfuscated promptware: decode and re-encode images from raw pixels before they reach a VLM"
+description = "Local image-channel prompt-injection guard against Dolos-style obfuscated promptware: decode and re-encode PNG/JPEG/GIF/WebP/BMP images from raw pixels before they reach a VLM"
 keywords = ["prompt-injection", "dolos", "llm-security", "image-sanitization", "agent"]
 repository = "https://github.com/CrAnENB/ferriocto-dolos-guard"
 
 [dependencies]
 base64 = "0.22"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 png = "0.18.1"
